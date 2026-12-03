@@ -6,9 +6,18 @@ around the cursor as they move the mouse over it, press Enter again, then
 type and submit their answer. Repeats for every item, then saves data via
 DataPipe to Zenodo.
 
-This is a working scaffold with 4 placeholder image/question pairs, not
-your real 40-item study. Treat it as a base to extend, not a finished
-deliverable.
+It currently runs **stimulus group A**: 30 MS-COCO question-image pairs from
+RACQUET-GENERAL, each image shown once:
+
+- 15 **disambiguated** questions -- 5 spatial, 5 semantic, 5 relational cues
+- 15 **referentially ambiguous** questions, verbatim from `racquet_general.jsonl`
+
+Images are in `images/group_a/`, the item list is `STIMULI` in `js/stimuli.js`,
+and full item metadata (both question versions, target referent, number of
+referents) is in `stimuli/group_a.json`. A group B with the same images and
+the other question version of each item is planned but not built yet. The
+practice trial uses its own image (`images/practice/`), so participants never
+preview a study image.
 
 ## Try it locally
 
@@ -24,16 +33,18 @@ study with real participants).
    experiment ID it gives you into `DATAPIPE_EXPERIMENT_ID` at the top of
    `js/experiment.js`.
 
-2. **Replace the placeholder stimuli.**
-   Edit `js/stimuli.js`: replace the 4 entries in `STIMULI` with your real
-   40 `{ item_id, image, question }` rows, and drop your real image files
-   into `images/`. Keep `item_id` short and unique -- it's what ties a
-   participant's question / image-view / response trials together in the
-   exported data, so don't reuse an id across items.
+2. **Check the stimuli.**
+   `js/stimuli.js` holds the 30 group A items. Each row's `condition`,
+   `disambiguation_type`, `source_id`, `target_candidate` and the question
+   text are saved with every trial, together with `stimulus_group: "A"`.
+   Keep `item_id` unique -- it ties a participant's question / image-view /
+   response trials together in the exported data.
 
-3. **Replace the placeholder consent, instructions, and debrief text**
-   in `js/stimuli.js` (`CONSENT_HTML`, `INSTRUCTIONS_HTML`, `DEBRIEF_HTML`)
-   with your real, ethics-board-approved wording.
+3. **Fill in the consent text and write the debrief.**
+   `CONSENT_HTML` and `INSTRUCTIONS_HTML` in `js/stimuli.js` are written;
+   fill in every `[bracketed]` field in the consent text (project, contact,
+   duration, compensation, ethics) and check it against your ethics
+   requirements. `DEBRIEF_HTML` is still a placeholder.
 
 4. **Decide on the reveal parameters.**
    `REVEAL_RADIUS_PX`, `BLUR_AMOUNT_PX`, `IMAGE_CONTAINER_W/H` are at the

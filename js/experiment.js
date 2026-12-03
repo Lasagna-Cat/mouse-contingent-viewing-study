@@ -58,7 +58,7 @@ const jsPsych = initJsPsych({
 
 const preload = {
   type: jsPsychPreload,
-  images: STIMULI.map((s) => s.image)
+  images: [PRACTICE.image, ...STIMULI.map((s) => s.image)]
 };
 
 const consent = {
@@ -89,15 +89,15 @@ const debrief = {
 const practice_question = {
   type: jsPsychHtmlKeyboardResponse,
   stimulus:
-    '<div class="question-prompt"><p>(Practice) Try revealing the image with your mouse, ' +
-    "then answer anything to continue.</p><p><em>Press Enter when you are ready to view the image.</em></p></div>",
+    `<div class="question-prompt"><p><strong>Practice:</strong> ${PRACTICE.question}</p>` +
+    "<p><em>Press Enter when you are ready to view the image.</em></p></div>",
   choices: ["Enter"],
   data: { trial_phase: "practice_question", item_id: "practice" }
 };
 
 const practice_image = {
   type: ImageRevealPlugin,
-  image: STIMULI[0].image,
+  image: PRACTICE.image,
   item_id: "practice",
   reveal_radius: REVEAL_RADIUS_PX,
   blur_amount: BLUR_AMOUNT_PX,
@@ -108,7 +108,7 @@ const practice_image = {
 
 const practice_response = {
   type: jsPsychSurveyText,
-  questions: [{ prompt: "(Practice) Type anything and submit.", name: "answer", rows: 4, required: true }],
+  questions: [{ prompt: `Practice: ${PRACTICE.question}`, name: "answer", rows: 4, required: true }],
   button_label: "Submit",
   data: { trial_phase: "practice_response", item_id: "practice" }
 };
@@ -131,7 +131,16 @@ const item_question_trial = {
     return `<div class="question-prompt"><p>${q}</p><p><em>Press Enter when you are ready to view the image.</em></p></div>`;
   },
   choices: ["Enter"],
-  data: { trial_phase: "question", item_id: jsPsych.timelineVariable("item_id") },
+  data: {
+    trial_phase: "question",
+    item_id: jsPsych.timelineVariable("item_id"),
+    condition: jsPsych.timelineVariable("condition"),
+    disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
+    source_id: jsPsych.timelineVariable("source_id"),
+    target_candidate: jsPsych.timelineVariable("target_candidate"),
+    question_text: jsPsych.timelineVariable("question"),
+    stimulus_group: "A"
+  },
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 
@@ -143,7 +152,16 @@ const item_image_trial = {
   blur_amount: BLUR_AMOUNT_PX,
   container_width: IMAGE_CONTAINER_W,
   container_height: IMAGE_CONTAINER_H,
-  data: { trial_phase: "image_view", item_id: jsPsych.timelineVariable("item_id") },
+  data: {
+    trial_phase: "image_view",
+    item_id: jsPsych.timelineVariable("item_id"),
+    condition: jsPsych.timelineVariable("condition"),
+    disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
+    source_id: jsPsych.timelineVariable("source_id"),
+    target_candidate: jsPsych.timelineVariable("target_candidate"),
+    question_text: jsPsych.timelineVariable("question"),
+    stimulus_group: "A"
+  },
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 
@@ -154,7 +172,16 @@ const item_response_trial = {
     return [{ prompt: q, name: "answer", rows: 4, required: true }];
   },
   button_label: "Submit",
-  data: { trial_phase: "response", item_id: jsPsych.timelineVariable("item_id") },
+  data: {
+    trial_phase: "response",
+    item_id: jsPsych.timelineVariable("item_id"),
+    condition: jsPsych.timelineVariable("condition"),
+    disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
+    source_id: jsPsych.timelineVariable("source_id"),
+    target_candidate: jsPsych.timelineVariable("target_candidate"),
+    question_text: jsPsych.timelineVariable("question"),
+    stimulus_group: "A"
+  },
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 

@@ -1,42 +1,127 @@
 /**
- * Placeholder stimulus set + placeholder consent/instructions/debrief text.
+ * Stimuli and participant-facing text for GROUP A.
  *
- * SWAP THIS FILE for your real study content:
- *   - Replace the 4 entries in STIMULI with your 40 (item_id, image, question) rows.
- *     item_id should be a short, stable identifier (not re-used across items) --
- *     it is what ties a participant's question/image-view/response trials
- *     together in the exported data.
- *   - Replace CONSENT_HTML / INSTRUCTIONS_HTML / DEBRIEF_HTML with your real,
- *     IRB/ethics-approved text.
+ * 30 items, one image each (no image repeats within a participant):
+ *   - 15 disambiguated questions: 5 spatial, 5 semantic, 5 relational cues
+ *   - 15 referentially ambiguous questions, taken verbatim from racquet_general.jsonl
+ * A planned group B swaps the two halves (same images, other question version).
+ *
+ * Fields per item (all copied into the saved trial data):
+ *   item_id              "A_<source_id>", unique per item
+ *   image                path under images/group_a/
+ *   question             the question shown to the participant
+ *   condition            "ambiguous" | "disambiguated"
+ *   disambiguation_type  "spatial" | "semantic" | "relational" -- for ambiguous items, the
+ *                        type of the disambiguated version planned for group B
+ *   source_id            id of the question-image pair in racquet_general.jsonl
+ *   target_candidate     the annotated referent the disambiguated question picks out
+ * Full metadata (both question versions, number of referents) is in stimuli/group_a.json.
  */
 
 const STIMULI = [
-  { item_id: "item_01", image: "images/0.jpg", question: "What is the person wearing?" },
-  { item_id: "item_02", image: "images/2.jpg", question: "What does the street sign say?" },
-  { item_id: "item_03", image: "images/5.jpg", question: "What color is his jersey?" },
-  { item_id: "item_04", image: "images/7.jpg", question: "What is he wearing?" }
+  {"item_id": "A_8", "image": "images/group_a/8.jpg", "question": "Where is the couch with the gray pillow?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 8, "target_candidate": "c1"},
+  {"item_id": "A_207", "image": "images/group_a/207.jpg", "question": "What is the man wearing?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 207, "target_candidate": "c1"},
+  {"item_id": "A_416", "image": "images/group_a/416.jpg", "question": "What is the hair color of the boy?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 416, "target_candidate": "c2"},
+  {"item_id": "A_490", "image": "images/group_a/490.jpg", "question": "What color is the jacket of the child?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 490, "target_candidate": "c2"},
+  {"item_id": "A_461", "image": "images/group_a/461.jpg", "question": "What is the standing player wearing?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 461, "target_candidate": "c1"},
+  {"item_id": "A_353", "image": "images/group_a/353.jpg", "question": "What color is the left man in the foreground wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 353, "target_candidate": "c1"},
+  {"item_id": "A_256", "image": "images/group_a/256.jpg", "question": "Does the man jumping on the right wear a hat?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 256, "target_candidate": "c2"},
+  {"item_id": "A_435", "image": "images/group_a/435.jpg", "question": "What is the role of the player with the bat?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 435, "target_candidate": "c1"},
+  {"item_id": "A_395", "image": "images/group_a/395.jpg", "question": "What is the left boy in the foreground wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 395, "target_candidate": "c1"},
+  {"item_id": "A_340", "image": "images/group_a/340.jpg", "question": "What color is the bike that stands between the tent and the other bike?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 340, "target_candidate": "c2"},
+  {"item_id": "A_212", "image": "images/group_a/212.jpg", "question": "What is the man on the left wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 212, "target_candidate": "c1"},
+  {"item_id": "A_424", "image": "images/group_a/424.jpg", "question": "What color is the bunch of fruit at the top?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 424, "target_candidate": "c1"},
+  {"item_id": "A_227", "image": "images/group_a/227.jpg", "question": "What is the person on the right wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 227, "target_candidate": "c2"},
+  {"item_id": "A_479", "image": "images/group_a/479.jpg", "question": "What is the person on the left wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 479, "target_candidate": "c1"},
+  {"item_id": "A_177", "image": "images/group_a/177.jpg", "question": "What color is the t-shirt in the middle?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 177, "target_candidate": "c1"},
+  {"item_id": "A_476", "image": "images/group_a/476.jpg", "question": "What color is the cap?", "condition": "ambiguous", "disambiguation_type": "semantic", "source_id": 476, "target_candidate": "c1"},
+  {"item_id": "A_498", "image": "images/group_a/498.jpg", "question": "What is the person wearing?", "condition": "ambiguous", "disambiguation_type": "semantic", "source_id": 498, "target_candidate": "c1"},
+  {"item_id": "A_497", "image": "images/group_a/497.jpg", "question": "What is the player's role?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 497, "target_candidate": "c2"},
+  {"item_id": "A_289", "image": "images/group_a/289.jpg", "question": "What color is the stuffed toy?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 289, "target_candidate": "c2"},
+  {"item_id": "A_407", "image": "images/group_a/407.jpg", "question": "What color is his t-shirt?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 407, "target_candidate": "c2"},
+  {"item_id": "A_485", "image": "images/group_a/485.jpg", "question": "What color are the shorts?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 485, "target_candidate": "c1"},
+  {"item_id": "A_210", "image": "images/group_a/210.jpg", "question": "What is she wearing?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 210, "target_candidate": "c1"},
+  {"item_id": "A_171", "image": "images/group_a/171.jpg", "question": "What is the child wearing?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 171, "target_candidate": "c1"},
+  {"item_id": "A_445", "image": "images/group_a/445.jpg", "question": "What is the person wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 445, "target_candidate": "c2"},
+  {"item_id": "A_146", "image": "images/group_a/146.jpg", "question": "What color is her hair?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 146, "target_candidate": "c2"},
+  {"item_id": "A_411", "image": "images/group_a/411.jpg", "question": "What's on the plate?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 411, "target_candidate": "c2"},
+  {"item_id": "A_314", "image": "images/group_a/314.jpg", "question": "What color are his shoes?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 314, "target_candidate": "c2"},
+  {"item_id": "A_225", "image": "images/group_a/225.jpg", "question": "What is there on the screen?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 225, "target_candidate": "c2"},
+  {"item_id": "A_487", "image": "images/group_a/487.jpg", "question": "What is the child wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 487, "target_candidate": "c1"},
+  {"item_id": "A_304", "image": "images/group_a/304.jpg", "question": "What color is his t-shirt?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 304, "target_candidate": "c1"}
 ];
+
+// Practice item: an image that is NOT part of the study, so participants
+// never preview a study image before its real trial.
+const PRACTICE = {
+  image: "images/practice/practice.jpg",
+  question: "What color is the fruit on the left?"
+};
+
+/* ----------------------------------------------------------------------
+ * Consent and instructions. Text in [square brackets] must be filled in
+ * by the researcher (and checked against your ethics requirements).
+ * -------------------------------------------------------------------- */
 
 const CONSENT_HTML = `
   <div class="consent-text">
-    <h2>Informed Consent</h2>
-    <p>[Placeholder -- replace with your IRB/ethics-board-approved consent text: the
-    purpose of the study, what participation involves, roughly how long it takes,
-    the voluntary nature of participation and the right to withdraw at any time,
-    how and where your data will be stored and for how long, and contact details
-    for the researcher and the ethics board.]</p>
+    <h2>Information and consent</h2>
+
+    <p><strong>What is this study about?</strong><br>
+    We are studying how people look at images when they answer questions about them.
+    This study is part of [project / thesis title] at [university / department],
+    conducted by [researcher name].</p>
+
+    <p><strong>What will I do?</strong><br>
+    You will answer 30 short questions about photographs. Each image is shown blurred,
+    and you reveal parts of it by moving your mouse. The study takes about
+    [20] minutes.</p>
+
+    <p><strong>What do I need?</strong><br>
+    A desktop or laptop computer with a mouse (a trackpad works, but a mouse is
+    preferred). The study does not work on phones or tablets. Please use a full-screen
+    browser window and complete the study in one sitting.</p>
+
+    <p><strong>What data are recorded?</strong><br>
+    The position of your mouse cursor while you look at each image, how long each step
+    takes, and the answers you type. We do not ask for your name or other identifying
+    information; your data are stored under a random code. At the end, your browser
+    will also save a copy of your data file to your computer as a backup.</p>
+
+    <p><strong>What happens to my data?</strong><br>
+    The anonymous data will be published in an open research data repository (Zenodo),
+    where other researchers can access and reuse them.</p>
+
+    <p><strong>Is participation voluntary?</strong><br>
+    Yes. You can stop at any time by closing the browser window, without giving a
+    reason and without any disadvantage. [Compensation, if any.]</p>
+
+    <p><strong>Questions?</strong><br>
+    Contact [researcher name, email address]. [Ethics approval / ethics contact, if applicable.]</p>
+
+    <p>By clicking the button below, you confirm that you are at least 18 years old,
+    that you have read this information, and that you agree to take part and to the
+    anonymous publication of your data.</p>
   </div>
 `;
 
 const INSTRUCTIONS_HTML = `
   <div class="consent-text">
     <h2>Instructions</h2>
-    <p>In this study you will see a series of images, each preceded by a question.</p>
-    <p>Read the question, then press <strong>Enter</strong> to see the image. The image
-    will start out blurred -- move your mouse over it to reveal the area under your
-    cursor. When you are done looking, press <strong>Enter</strong> again, then type
-    and submit your answer.</p>
-    <p>We will start with one practice item so you can get used to the controls.</p>
+    <p>In this study you will see 30 questions, each about a photograph.
+    Every question follows the same three steps:</p>
+    <ol>
+      <li><strong>Read the question</strong>, then press <strong>Enter</strong>.</li>
+      <li><strong>Look at the image.</strong> It starts out blurred. A sharp circle
+      follows your mouse cursor, so <strong>move the mouse to wherever you want to
+      look</strong>. When you are ready to answer, press <strong>Enter</strong>.</li>
+      <li><strong>Type your answer</strong> and click <strong>Submit</strong>. Imagine
+      someone asked you this question about the picture in a chat, and reply the way
+      you naturally would.</li>
+    </ol>
+    <p>You cannot go back to the image once you have pressed Enter, so take the time
+    you need while looking. There are no trick questions and no time limit.</p>
+    <p>We will start with one practice question so you can get used to the controls.</p>
   </div>
 `;
 
