@@ -68,38 +68,37 @@ const CONSENT_HTML = `
     <h2>Information and consent</h2>
 
     <p><strong>What is this study about?</strong><br>
-    We are studying how people look at images when they answer questions about them.
-    This study is part of [project / thesis title] at [university / department],
-    conducted by [researcher name].</p>
+    This study is part of a master's thesis at LMU that investigates of humans and Vision Language Models look at images given a question,
+    conducted under Dr. Diego Frassinelli.</p>
 
-    <p><strong>What will I do?</strong><br>
+    <p><strong>What will you do?</strong><br>
     You will answer 30 short questions about photographs. Each image is shown blurred,
     and you reveal parts of it by moving your mouse. The study takes about
-    [20] minutes.</p>
+    20 minutes. Try to answer each question as best as you can.</p>
 
     <p><strong>What do I need?</strong><br>
     A desktop or laptop computer with a mouse (a trackpad works, but a mouse is
     preferred). The study does not work on phones or tablets. Please use a full-screen
     browser window and complete the study in one sitting.</p>
 
-    <p><strong>What data are recorded?</strong><br>
+    <p><strong>What kind of data is recorded?</strong><br>
     A few questions about you (age range, gender, language background, the input device
     you use, and your vision; the gender question is optional), the position of your
     mouse cursor while you look at each image, how long each step takes, and the
     answers you type. We do not ask for your name or other identifying
-    information; your data are stored under a random code. At the end, your browser
+    information; your data is stored under a random code. At the end, your browser
     will also save a copy of your data file to your computer as a backup.</p>
 
     <p><strong>What happens to my data?</strong><br>
-    The anonymous data will be published in an open research data repository (Zenodo),
+    The anonymous data will be published in an open research data repository called Zenodo,
     where other researchers can access and reuse them.</p>
 
     <p><strong>Is participation voluntary?</strong><br>
     Yes. You can stop at any time by closing the browser window, without giving a
-    reason and without any disadvantage. [Compensation, if any.]</p>
+    reason and without any disadvantage.</p>
 
     <p><strong>Questions?</strong><br>
-    Contact [researcher name, email address]. [Ethics approval / ethics contact, if applicable.]</p>
+    If you have questions, contact me at Lau.Niemann@campus.lmu.de.</p>
 
     <p>By clicking the button below, you confirm that you are at least 18 years old,
     that you have read this information, and that you agree to take part and to the
@@ -123,7 +122,6 @@ const QUESTIONNAIRE_HTML = `
       <legend class="q-label">Gender <span class="q-optional">(optional)</span></legend>
       <label><input type="radio" name="gender" value="woman"> Woman</label>
       <label><input type="radio" name="gender" value="man"> Man</label>
-      <label><input type="radio" name="gender" value="non-binary"> Non-binary</label>
       <label><input type="radio" name="gender" value="another"> Another gender</label>
       <label><input type="radio" name="gender" value="prefer_not_to_say"> Prefer not to say</label>
     </fieldset>
@@ -197,9 +195,7 @@ const INSTRUCTIONS_HTML = `
 
 const DEBRIEF_HTML = `
   <div class="debrief-text">
-    <h2>Thank you</h2>
-    <p>[Placeholder -- replace with your debrief text: the study's real purpose if it
-    was disguised during the task, contact details, and how to withdraw your data
-    after the fact if your ethics approval allows it.]</p>
+    <h2>Thank you!</h2>
+    <p>We are very grateful for your contribution to our research.</p>
   </div>
 `;
