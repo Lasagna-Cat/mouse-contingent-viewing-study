@@ -50,3 +50,59 @@ body {
   padding: 8px 20px;
   border-radius: 6px;
 }
+
+/* Question page: same frame size and position as the image frame */
+.question-frame {
+  position: relative;
+  margin: 0 auto;
+  background: #eceff2;
+  border-radius: 4px;
+}
+.question-frame-text {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: calc(50% + 40px);
+  text-align: center;
+}
+.question-label {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b7280;
+  margin: 0 0 8px;
+}
+.question-text {
+  font-size: 22px;
+  line-height: 1.4;
+  margin: 0;
+}
+.start-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+/* Answer page */
+.answer-hint {
+  font-size: 14px;
+  color: #6b7280;
+}
+#jspsych-survey-text-form input[type="text"] {
+  font-size: 18px;
+  padding: 8px 10px;
+  width: min(560px, 90vw);
+}
+
+/* Questionnaire */
+.questionnaire { text-align: left; }
+.questionnaire fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+.questionnaire fieldset label { display: block; margin: 4px 0; }
+.q-label { display: block; font-weight: 600; margin: 18px 0 6px; }
+.questionnaire fieldset .q-label { margin-top: 0; }
+.q-optional, .q-hint { font-weight: 400; color: #6b7280; font-size: 14px; }
+.questionnaire select,
+.questionnaire input[type="text"],
+.questionnaire input[type="number"] { font-size: 16px; padding: 6px 8px; margin-bottom: 6px; }

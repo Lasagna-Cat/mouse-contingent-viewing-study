@@ -1,10 +1,11 @@
 # Mouse-tracking image reveal study -- scaffold
 
-A jsPsych experiment: for each item, participants read a question, press
-Enter to view an image that starts blurred and reveals a hard-edged circle
-around the cursor as they move the mouse over it, press Enter again, then
-type and submit their answer. Repeats for every item, then saves data via
-DataPipe to Zenodo.
+A jsPsych experiment: after consent and a short questionnaire about the
+participant, each item goes: read the question and click **Show image**
+(a button in the centre of where the image will appear) -> the image starts
+blurred and a hard-edged circle around the cursor reveals it -> press Enter
+-> type the answer and press Enter. Repeats for every item, then saves data
+via DataPipe to Zenodo.
 
 It currently runs **stimulus group A**: 30 MS-COCO question-image pairs from
 RACQUET-GENERAL, each image shown once:
@@ -55,8 +56,19 @@ study with real participants).
 
 ## What's already wired up
 
-- **Trial sequence per item**: question (press Enter) -> blurred image
-  with mouse reveal (press Enter) -> text response (type + Submit).
+- **Before the task**: consent -> questionnaire (`QUESTIONNAIRE_HTML`:
+  age band, optional gender, first languages, English years and self-rated
+  reading for non-native speakers, input device, vision, colour vision)
+  -> instructions -> one practice item.
+- **Trial sequence per item**: question page (click "Show image") ->
+  blurred image with mouse reveal (press Enter) -> one-line answer (press
+  Enter or click Submit). The "Show image" button sits exactly at the
+  centre of the image frame (`js/jspsych-plugin-question-start.js`), and
+  its click position is passed to the reveal plugin, so every mouse path
+  starts at a known point: `start_x`/`start_y`, also logged as the first
+  `mouse_path` sample (t = 0). On the answer page, Enter is ignored for the
+  first 500 ms (no skipping by a double press) and blank answers are
+  rejected.
   Built once as a template (`item_question_trial`, `item_image_trial`,
   `item_response_trial` in `js/experiment.js`) and repeated over your
   `STIMULI` array via jsPsych's `timeline_variables`.

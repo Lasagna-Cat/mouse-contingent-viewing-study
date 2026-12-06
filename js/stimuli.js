@@ -83,8 +83,10 @@ const CONSENT_HTML = `
     browser window and complete the study in one sitting.</p>
 
     <p><strong>What data are recorded?</strong><br>
-    The position of your mouse cursor while you look at each image, how long each step
-    takes, and the answers you type. We do not ask for your name or other identifying
+    A few questions about you (age range, gender, language background, the input device
+    you use, and your vision; the gender question is optional), the position of your
+    mouse cursor while you look at each image, how long each step takes, and the
+    answers you type. We do not ask for your name or other identifying
     information; your data are stored under a random code. At the end, your browser
     will also save a copy of your data file to your computer as a backup.</p>
 
@@ -105,19 +107,86 @@ const CONSENT_HTML = `
   </div>
 `;
 
+const QUESTIONNAIRE_HTML = `
+  <div class="consent-text questionnaire">
+    <h2>About you</h2>
+    <p>Before we start, please answer a few short questions.</p>
+
+    <label class="q-label" for="q-age">Age</label>
+    <select id="q-age" name="age_band" required>
+      <option value="" selected disabled>Please choose</option>
+      <option>18-24</option><option>25-34</option><option>35-44</option>
+      <option>45-54</option><option>55-64</option><option>65+</option>
+    </select>
+
+    <fieldset>
+      <legend class="q-label">Gender <span class="q-optional">(optional)</span></legend>
+      <label><input type="radio" name="gender" value="woman"> Woman</label>
+      <label><input type="radio" name="gender" value="man"> Man</label>
+      <label><input type="radio" name="gender" value="non-binary"> Non-binary</label>
+      <label><input type="radio" name="gender" value="another"> Another gender</label>
+      <label><input type="radio" name="gender" value="prefer_not_to_say"> Prefer not to say</label>
+    </fieldset>
+
+    <label class="q-label" for="q-l1">Your first language(s)</label>
+    <input type="text" id="q-l1" name="first_languages" required placeholder="e.g. German" autocomplete="off">
+
+    <fieldset>
+      <legend class="q-label">Is English one of your first languages?</legend>
+      <label><input type="radio" name="english_first_language" value="yes" required> Yes</label>
+      <label><input type="radio" name="english_first_language" value="no"> No</label>
+    </fieldset>
+
+    <div id="q-l2-block" hidden>
+      <label class="q-label" for="q-years">For how many years have you been learning or using English?</label>
+      <input type="number" id="q-years" name="english_years" min="0" max="90" step="1">
+
+      <label class="q-label" for="q-reading">How well do you read English?
+        <span class="q-hint">0 = not at all, 10 = perfectly</span></label>
+      <select id="q-reading" name="english_reading_0_10">
+        <option value="" selected disabled>Please choose</option>
+        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
+        <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend class="q-label">What are you using to move the cursor right now?</legend>
+      <label><input type="radio" name="input_device" value="mouse" required> Mouse</label>
+      <label><input type="radio" name="input_device" value="trackpad"> Trackpad / touchpad</label>
+      <label><input type="radio" name="input_device" value="other"> Other</label>
+    </fieldset>
+
+    <fieldset>
+      <legend class="q-label">Your vision</legend>
+      <label><input type="radio" name="vision" value="normal" required> Normal</label>
+      <label><input type="radio" name="vision" value="corrected"> Corrected to normal (glasses or contact lenses)</label>
+      <label><input type="radio" name="vision" value="other"> Other</label>
+    </fieldset>
+
+    <fieldset>
+      <legend class="q-label">Do you have a colour vision deficiency (colour blindness)?</legend>
+      <label><input type="radio" name="colour_vision_deficiency" value="no" required> No</label>
+      <label><input type="radio" name="colour_vision_deficiency" value="yes"> Yes</label>
+      <label><input type="radio" name="colour_vision_deficiency" value="dont_know"> I don't know</label>
+    </fieldset>
+  </div>
+`;
+
 const INSTRUCTIONS_HTML = `
   <div class="consent-text">
     <h2>Instructions</h2>
     <p>In this study you will see 30 questions, each about a photograph.
-    Every question follows the same three steps:</p>
+    Every question follows the same steps:</p>
     <ol>
-      <li><strong>Read the question</strong>, then press <strong>Enter</strong>.</li>
+      <li><strong>Read the question</strong>, then click <strong>Show image</strong>.
+      The button is always in the middle of where the image will appear.</li>
       <li><strong>Look at the image.</strong> It starts out blurred. A sharp circle
       follows your mouse cursor, so <strong>move the mouse to wherever you want to
       look</strong>. When you are ready to answer, press <strong>Enter</strong>.</li>
-      <li><strong>Type your answer</strong> and click <strong>Submit</strong>. Imagine
-      someone asked you this question about the picture in a chat, and reply the way
-      you naturally would.</li>
+      <li><strong>Type your answer</strong> and press <strong>Enter</strong> (or click
+      Submit). Imagine someone asked you this question about the picture in a chat,
+      and reply the way you naturally would.</li>
     </ol>
     <p>You cannot go back to the image once you have pressed Enter, so take the time
     you need while looking. There are no trick questions and no time limit.</p>

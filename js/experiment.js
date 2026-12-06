@@ -68,30 +68,93 @@ const consent = {
   data: { trial_phase: "consent" }
 };
 
+/* Participant questionnaire, before the task. The English-learning
+ * questions only appear (and are only required) for participants whose
+ * first languages do not include English. */
+const questionnaire = {
+  type: jsPsychSurveyHtmlForm,
+  html: QUESTIONNAIRE_HTML,
+  button_label: "Continue",
+  autofocus: "",
+  on_load: () => {
+    const block = document.getElementById("q-l2-block");
+    const l2Fields = block.querySelectorAll("input, select");
+    document.querySelectorAll('input[name="english_first_language"]').forEach((el) =>
+      el.addEventListener("change", () => {
+        const nonNative = el.value === "no" && el.checked;
+        block.hidden = !nonNative;
+        l2Fields.forEach((f) => {
+          f.required = nonNative;
+          if (!nonNative) f.value = "";
+        });
+      })
+    );
+  },
+  data: { trial_phase: "questionnaire" }
+};
+
 const instructions = {
-  type: jsPsychHtmlKeyboardResponse,
-  stimulus: INSTRUCTIONS_HTML + "<p><em>Press any key to begin.</em></p>",
+  type: jsPsychHtmlButtonResponse,
+  stimulus: INSTRUCTIONS_HTML,
+  choices: ["Start practice"],
   data: { trial_phase: "instructions" }
 };
 
 const debrief = {
-  type: jsPsychHtmlKeyboardResponse,
-  stimulus: DEBRIEF_HTML + "<p><em>Press any key to finish.</em></p>",
+  type: jsPsychHtmlButtonResponse,
+  stimulus: DEBRIEF_HTML,
+  choices: ["Finish"],
   data: { trial_phase: "debrief" }
 };
 
 /* ---------------------------------------------------------------------
- * One practice item (always the same, not randomized, not saved to the
- * main item set) so participants get used to the controls before the
- * real trials start.
+ * Building blocks of one item:
+ *   question page  -> click "Show image" (in the centre of the image frame)
+ *   image view     -> starts at the click position; Enter ends viewing
+ *   answer page    -> one-line answer; Enter (or Submit) continues
+ * ------------------------------------------------------------------- */
+
+const ENTER_GUARD_MS = 500; // ignore Enter this long after the answer page opens
+
+// Start position = where the participant clicked "Show image".
+const lastStart = (key) => () => jsPsych.data.getLastTrialData().values()[0]?.[key] ?? null;
+
+function answerQuestions(prompt) {
+  return [{ prompt: prompt, name: "answer", rows: 1, columns: 50, required: true }];
+}
+
+// Answer page: Enter submits (one-line field), whitespace-only answers are
+// rejected, and an Enter pressed right after the image view (e.g. a double
+// press) is ignored so the page cannot be skipped by accident.
+function answerOnLoad() {
+  const opened = performance.now();
+  const form = document.querySelector("#jspsych-survey-text-form");
+  const input = form.querySelector('input[type="text"]');
+  input.setAttribute("autocomplete", "off");
+  input.focus();
+  const check = () =>
+    input.setCustomValidity(input.value.trim() ? "" : "Please type an answer.");
+  input.addEventListener("input", check);
+  check();
+  form.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Enter" && performance.now() - opened < ENTER_GUARD_MS) e.preventDefault();
+    },
+    true
+  );
+}
+
+/* ---------------------------------------------------------------------
+ * One practice item (always the same image, not part of the study set).
  * ------------------------------------------------------------------- */
 
 const practice_question = {
-  type: jsPsychHtmlKeyboardResponse,
-  stimulus:
-    `<div class="question-prompt"><p><strong>Practice:</strong> ${PRACTICE.question}</p>` +
-    "<p><em>Press Enter when you are ready to view the image.</em></p></div>",
-  choices: ["Enter"],
+  type: QuestionStartPlugin,
+  question: PRACTICE.question,
+  label: "Practice",
+  container_width: IMAGE_CONTAINER_W,
+  container_height: IMAGE_CONTAINER_H,
   data: { trial_phase: "practice_question", item_id: "practice" }
 };
 
@@ -103,44 +166,46 @@ const practice_image = {
   blur_amount: BLUR_AMOUNT_PX,
   container_width: IMAGE_CONTAINER_W,
   container_height: IMAGE_CONTAINER_H,
+  start_client_x: lastStart("start_client_x"),
+  start_client_y: lastStart("start_client_y"),
   data: { trial_phase: "practice_image_view", item_id: "practice" }
 };
 
 const practice_response = {
   type: jsPsychSurveyText,
-  questions: [{ prompt: `Practice: ${PRACTICE.question}`, name: "answer", rows: 4, required: true }],
+  preamble: "<p class=\"answer-hint\">Practice &middot; type your answer and press Enter</p>",
+  questions: answerQuestions(PRACTICE.question),
   button_label: "Submit",
+  on_load: answerOnLoad,
   data: { trial_phase: "practice_response", item_id: "practice" }
 };
 
 /* ---------------------------------------------------------------------
  * Main trial loop: one (question -> image view -> response) sequence per
- * item, built once as a template and repeated over STIMULI via
- * timeline_variables. randomize_order shuffles the ITEM order; the
- * question -> image -> response order within an item always stays fixed.
+ * item, repeated over STIMULI via timeline_variables. randomize_order
+ * shuffles the ITEM order; the order within an item stays fixed.
  *
- * Every trial carries the `extensions: [{ type: jsPsychExtensionPipe }]`
- * entry, which is what makes that trial's row stream to DataPipe as soon
- * as the trial finishes (rather than only at the very end of the session).
+ * Every trial carries `extensions: [{ type: jsPsychExtensionPipe }]` so its
+ * data are staged at DataPipe as the session runs.
  * ------------------------------------------------------------------- */
 
+const itemData = (phase) => ({
+  trial_phase: phase,
+  item_id: jsPsych.timelineVariable("item_id"),
+  condition: jsPsych.timelineVariable("condition"),
+  disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
+  source_id: jsPsych.timelineVariable("source_id"),
+  target_candidate: jsPsych.timelineVariable("target_candidate"),
+  question_text: jsPsych.timelineVariable("question"),
+  stimulus_group: "A"
+});
+
 const item_question_trial = {
-  type: jsPsychHtmlKeyboardResponse,
-  stimulus: function () {
-    const q = jsPsych.evaluateTimelineVariable("question");
-    return `<div class="question-prompt"><p>${q}</p><p><em>Press Enter when you are ready to view the image.</em></p></div>`;
-  },
-  choices: ["Enter"],
-  data: {
-    trial_phase: "question",
-    item_id: jsPsych.timelineVariable("item_id"),
-    condition: jsPsych.timelineVariable("condition"),
-    disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
-    source_id: jsPsych.timelineVariable("source_id"),
-    target_candidate: jsPsych.timelineVariable("target_candidate"),
-    question_text: jsPsych.timelineVariable("question"),
-    stimulus_group: "A"
-  },
+  type: QuestionStartPlugin,
+  question: jsPsych.timelineVariable("question"),
+  container_width: IMAGE_CONTAINER_W,
+  container_height: IMAGE_CONTAINER_H,
+  data: itemData("question"),
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 
@@ -152,36 +217,19 @@ const item_image_trial = {
   blur_amount: BLUR_AMOUNT_PX,
   container_width: IMAGE_CONTAINER_W,
   container_height: IMAGE_CONTAINER_H,
-  data: {
-    trial_phase: "image_view",
-    item_id: jsPsych.timelineVariable("item_id"),
-    condition: jsPsych.timelineVariable("condition"),
-    disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
-    source_id: jsPsych.timelineVariable("source_id"),
-    target_candidate: jsPsych.timelineVariable("target_candidate"),
-    question_text: jsPsych.timelineVariable("question"),
-    stimulus_group: "A"
-  },
+  start_client_x: lastStart("start_client_x"),
+  start_client_y: lastStart("start_client_y"),
+  data: itemData("image_view"),
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 
 const item_response_trial = {
   type: jsPsychSurveyText,
-  questions: function () {
-    const q = jsPsych.evaluateTimelineVariable("question");
-    return [{ prompt: q, name: "answer", rows: 4, required: true }];
-  },
+  preamble: "<p class=\"answer-hint\">Type your answer and press Enter</p>",
+  questions: () => answerQuestions(jsPsych.evaluateTimelineVariable("question")),
   button_label: "Submit",
-  data: {
-    trial_phase: "response",
-    item_id: jsPsych.timelineVariable("item_id"),
-    condition: jsPsych.timelineVariable("condition"),
-    disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
-    source_id: jsPsych.timelineVariable("source_id"),
-    target_candidate: jsPsych.timelineVariable("target_candidate"),
-    question_text: jsPsych.timelineVariable("question"),
-    stimulus_group: "A"
-  },
+  on_load: answerOnLoad,
+  data: itemData("response"),
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 
@@ -198,6 +246,7 @@ const main_timeline = {
 const timeline = [
   preload,
   consent,
+  questionnaire,
   instructions,
   practice_question,
   practice_image,

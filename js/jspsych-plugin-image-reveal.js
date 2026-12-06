@@ -20,10 +20,16 @@
  *   container_height - [optional, default 500] fixed display height in px
  *   min_view_time    - [optional, default 0] milliseconds before Enter is accepted,
  *                       in case you want to stop people racing through without looking
+ *   start_client_x / start_client_y
+ *                    - [optional] viewport position of the cursor when the trial
+ *                       starts (e.g. the "Show image" click). If given, the spotlight
+ *                       is shown there immediately and logged as the first sample
+ *                       (t = 0), so every path has a known starting point.
  *
  * Trial data recorded:
  *   image, item_id, view_duration_ms, n_mouse_samples,
  *   mouse_path (JSON string of [{x, y, t, inside}, ...]),
+ *   start_x, start_y (start position relative to the image frame, or null),
  *   reveal_radius_px, blur_amount_px
  */
 class ImageRevealPlugin {
@@ -87,6 +93,18 @@ class ImageRevealPlugin {
     };
     rafId = requestAnimationFrame(sampleLoop);
 
+    // Known starting point: show the spotlight where the cursor already is
+    // and log it as the first sample, instead of waiting for the first move.
+    let startX = null, startY = null;
+    if (trial.start_client_x != null && trial.start_client_y != null) {
+      const r = container.getBoundingClientRect();
+      startX = Math.round(trial.start_client_x - r.left);
+      startY = Math.round(trial.start_client_y - r.top);
+      const inside = startX >= 0 && startY >= 0 && startX <= r.width && startY <= r.height;
+      if (inside) setClip(startX, startY);
+      path.push({ x: startX, y: startY, t: 0, inside });
+    }
+
     container.addEventListener("mousemove", onMouseMove);
     container.addEventListener("mouseleave", onMouseLeave);
 
@@ -116,7 +134,9 @@ class ImageRevealPlugin {
         n_mouse_samples: path.length,
         mouse_path: JSON.stringify(path),
         reveal_radius_px: revealRadius,
-        blur_amount_px: blurAmount
+        blur_amount_px: blurAmount,
+        start_x: startX,
+        start_y: startY
       };
 
       display_element.innerHTML = "";
@@ -143,7 +163,9 @@ ImageRevealPlugin.info = {
     blur_amount: { type: jsPsychModule.ParameterType.INT, default: 18 },
     container_width: { type: jsPsychModule.ParameterType.INT, default: 700 },
     container_height: { type: jsPsychModule.ParameterType.INT, default: 500 },
-    min_view_time: { type: jsPsychModule.ParameterType.INT, default: 0 }
+    min_view_time: { type: jsPsychModule.ParameterType.INT, default: 0 },
+    start_client_x: { type: jsPsychModule.ParameterType.INT, default: null },
+    start_client_y: { type: jsPsychModule.ParameterType.INT, default: null }
   },
   data: {
     image: { type: jsPsychModule.ParameterType.STRING },
@@ -152,7 +174,9 @@ ImageRevealPlugin.info = {
     n_mouse_samples: { type: jsPsychModule.ParameterType.INT },
     mouse_path: { type: jsPsychModule.ParameterType.STRING },
     reveal_radius_px: { type: jsPsychModule.ParameterType.INT },
-    blur_amount_px: { type: jsPsychModule.ParameterType.INT }
+    blur_amount_px: { type: jsPsychModule.ParameterType.INT },
+    start_x: { type: jsPsychModule.ParameterType.INT },
+    start_y: { type: jsPsychModule.ParameterType.INT }
   }
 };
 
