@@ -57,8 +57,8 @@ study with real participants).
 ## What's already wired up
 
 - **Before the task**: consent -> questionnaire (`QUESTIONNAIRE_HTML`:
-  age band, optional gender, first languages, English years and self-rated
-  reading for non-native speakers, input device, vision, colour vision)
+  age band, optional gender, first languages, English level (CEFR A1-C2)
+  for non-native speakers, input device, vision, colour vision)
   -> instructions -> one practice item.
 - **Trial sequence per item**: question page (click "Show image") ->
   blurred image with mouse reveal (press Enter) -> one-line answer (press

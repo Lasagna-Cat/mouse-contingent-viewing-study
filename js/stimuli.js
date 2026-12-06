@@ -138,15 +138,16 @@ const QUESTIONNAIRE_HTML = `
     </fieldset>
 
     <div id="q-l2-block" hidden>
-      <label class="q-label" for="q-years">For how many years have you been learning or using English?</label>
-      <input type="number" id="q-years" name="english_years" min="0" max="90" step="1">
-
-      <label class="q-label" for="q-reading">How well do you read English?
-        <span class="q-hint">0 = not at all, 10 = perfectly</span></label>
-      <select id="q-reading" name="english_reading_0_10">
+      <label class="q-label" for="q-cefr">What is your level of English?
+        <span class="q-hint">Common European Framework of Reference (CEFR)</span></label>
+      <select id="q-cefr" name="english_cefr_level">
         <option value="" selected disabled>Please choose</option>
-        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option>
-        <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        <option value="A1">A1 (Beginner)</option>
+        <option value="A2">A2 (Elementary)</option>
+        <option value="B1">B1 (Intermediate)</option>
+        <option value="B2">B2 (Upper intermediate)</option>
+        <option value="C1">C1 (Advanced)</option>
+        <option value="C2">C2 (Proficient)</option>
       </select>
     </div>
 
