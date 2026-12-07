@@ -196,6 +196,6 @@ const INSTRUCTIONS_HTML = `
 const DEBRIEF_HTML = `
   <div class="debrief-text">
     <h2>Thank you!</h2>
-    <p>We are very grateful for your contribution to our research.</p>
+    <p>We are very grateful for your contribution to our research. As a backup in case data collection doesn't work, your mouse-tracking data will automatically be downloaded now.</p>
   </div>
 `;
