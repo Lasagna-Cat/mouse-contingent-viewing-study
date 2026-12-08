@@ -68,7 +68,7 @@ const CONSENT_HTML = `
     <h2>Information and consent</h2>
 
     <p><strong>What is this study about?</strong><br>
-    This study is part of a master's thesis at LMU that investigates of humans and Vision Language Models look at images given a question,
+    This study is part of a master's thesis at LMU that investigates how humans and Vision Language Models look at images given a question,
     conducted under Dr. Diego Frassinelli.</p>
 
     <p><strong>What will you do?</strong><br>
