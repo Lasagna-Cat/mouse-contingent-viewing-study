@@ -74,7 +74,7 @@ const CONSENT_HTML = `
     <p><strong>What will you do?</strong><br>
     You will answer 30 short questions about photographs. Each image is shown blurred,
     and you reveal parts of it by moving your mouse. The study takes about
-    20 minutes. Try to answer each question as best as you can.</p>
+    20 minutes. Try to answer each question as best as you can. There may be more than one correct answer.</p>
 
     <p><strong>What do I need?</strong><br>
     A desktop or laptop computer with a mouse (a trackpad works, but a mouse is
