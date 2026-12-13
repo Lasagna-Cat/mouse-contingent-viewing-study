@@ -68,27 +68,41 @@ const consent = {
   data: { trial_phase: "consent" }
 };
 
-/* Participant questionnaire, before the task. The English-learning
- * questions only appear (and are only required) for participants whose
- * first languages do not include English. */
+/* Participant questionnaire, before the task. Every question is required:
+ * the browser will not let participants continue until all are answered.
+ * The English-level question only appears (and is only required) for
+ * participants whose first languages do not include English. */
 const questionnaire = {
   type: jsPsychSurveyHtmlForm,
   html: QUESTIONNAIRE_HTML,
   button_label: "Continue",
   autofocus: "",
   on_load: () => {
+    const form = document.querySelector("#jspsych-survey-html-form");
+
+    // English level: shown and required only if English is not a first language.
     const block = document.getElementById("q-l2-block");
     const l2Fields = block.querySelectorAll("input, select");
-    document.querySelectorAll('input[name="english_first_language"]').forEach((el) =>
-      el.addEventListener("change", () => {
-        const nonNative = el.value === "no" && el.checked;
-        block.hidden = !nonNative;
-        l2Fields.forEach((f) => {
-          f.required = nonNative;
-          if (!nonNative) f.value = "";
-        });
-      })
+    const updateL2 = () => {
+      const nonNative = form.querySelector('input[name="english_first_language"][value="no"]').checked;
+      block.hidden = !nonNative;
+      l2Fields.forEach((f) => {
+        f.required = nonNative;
+        if (!nonNative) f.value = "";
+      });
+    };
+    form.querySelectorAll('input[name="english_first_language"]').forEach((el) =>
+      el.addEventListener("change", updateL2)
     );
+    updateL2();
+
+    // Text fields: spaces alone do not count as an answer.
+    form.querySelectorAll('input[type="text"]').forEach((input) => {
+      const check = () =>
+        input.setCustomValidity(input.value.trim() ? "" : "Please fill out this field.");
+      input.addEventListener("input", check);
+      check();
+    });
   },
   data: { trial_phase: "questionnaire" }
 };

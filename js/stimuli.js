@@ -83,7 +83,7 @@ const CONSENT_HTML = `
 
     <p><strong>What kind of data is recorded?</strong><br>
     A few questions about you (age range, gender, language background, the input device
-    you use, and your vision; the gender question is optional), the position of your
+    you use, and your vision), the position of your
     mouse cursor while you look at each image, how long each step takes, and the
     answers you type. We do not ask for your name or other identifying
     information; your data is stored under a random code. At the end, your browser
@@ -119,8 +119,8 @@ const QUESTIONNAIRE_HTML = `
     </select>
 
     <fieldset>
-      <legend class="q-label">Gender <span class="q-optional">(optional)</span></legend>
-      <label><input type="radio" name="gender" value="woman"> Woman</label>
+      <legend class="q-label">Gender</legend>
+      <label><input type="radio" name="gender" value="woman" required> Woman</label>
       <label><input type="radio" name="gender" value="man"> Man</label>
       <label><input type="radio" name="gender" value="another"> Another gender</label>
       <label><input type="radio" name="gender" value="prefer_not_to_say"> Prefer not to say</label>

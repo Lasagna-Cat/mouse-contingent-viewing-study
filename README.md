@@ -57,7 +57,7 @@ study with real participants).
 ## What's already wired up
 
 - **Before the task**: consent -> questionnaire (`QUESTIONNAIRE_HTML`:
-  age band, optional gender, first languages, English level (CEFR A1-C2)
+  age band, gender, first languages, English level (CEFR A1-C2)
   for non-native speakers, input device, vision, colour vision)
   -> instructions -> one practice item.
 - **Trial sequence per item**: question page (click "Show image") ->
