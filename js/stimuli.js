@@ -36,7 +36,7 @@ const STIMULI = [
   {"item_id": "A_177", "image": "images/group_a/177.jpg", "question": "What color is the t-shirt in the middle?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 177, "target_candidate": "c1"},
   {"item_id": "A_476", "image": "images/group_a/476.jpg", "question": "What color is the cap?", "condition": "ambiguous", "disambiguation_type": "semantic", "source_id": 476, "target_candidate": "c1"},
   {"item_id": "A_498", "image": "images/group_a/498.jpg", "question": "What is the person wearing?", "condition": "ambiguous", "disambiguation_type": "semantic", "source_id": 498, "target_candidate": "c1"},
-  {"item_id": "A_497", "image": "images/group_a/497.jpg", "question": "What is the player's role?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 497, "target_candidate": "c2"},
+  {"item_id": "A_465", "image": "images/group_a/465.jpg", "question": "What is she wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 465, "target_candidate": "c3"},
   {"item_id": "A_289", "image": "images/group_a/289.jpg", "question": "What color is the stuffed toy?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 289, "target_candidate": "c2"},
   {"item_id": "A_407", "image": "images/group_a/407.jpg", "question": "What color is his t-shirt?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 407, "target_candidate": "c2"},
   {"item_id": "A_485", "image": "images/group_a/485.jpg", "question": "What color are the shorts?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 485, "target_candidate": "c1"},

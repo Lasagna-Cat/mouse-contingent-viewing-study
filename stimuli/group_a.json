@@ -204,15 +204,15 @@
   "n_candidates": 2
  },
  {
-  "item_id": "A_497",
-  "image": "images/group_a/497.jpg",
-  "question": "What is the player's role?",
+  "item_id": "A_465",
+  "image": "images/group_a/465.jpg",
+  "question": "What is she wearing?",
   "condition": "ambiguous",
-  "disambiguation_type": "relational",
-  "source_id": 497,
-  "target_candidate": "c2",
-  "ambiguous_question": "What is the player's role?",
-  "disambiguated_question": "What is the role of the player with the bat?",
+  "disambiguation_type": "spatial",
+  "source_id": 465,
+  "target_candidate": "c3",
+  "ambiguous_question": "What is she wearing?",
+  "disambiguated_question": "What is the woman on the right of the picture wearing?",
   "n_candidates": 3
  },
  {
