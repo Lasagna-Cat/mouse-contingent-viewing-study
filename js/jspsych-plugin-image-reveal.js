@@ -159,7 +159,7 @@ ImageRevealPlugin.info = {
   parameters: {
     image: { type: jsPsychModule.ParameterType.IMAGE, default: undefined },
     item_id: { type: jsPsychModule.ParameterType.STRING, default: undefined },
-    reveal_radius: { type: jsPsychModule.ParameterType.INT, default: 90 },
+    reveal_radius: { type: jsPsychModule.ParameterType.INT, default: 70 },
     blur_amount: { type: jsPsychModule.ParameterType.INT, default: 18 },
     container_width: { type: jsPsychModule.ParameterType.INT, default: 700 },
     container_height: { type: jsPsychModule.ParameterType.INT, default: 500 },
