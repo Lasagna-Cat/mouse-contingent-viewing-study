@@ -74,25 +74,25 @@
  {
   "item_id": "A_256",
   "image": "images/group_a/256.jpg",
-  "question": "Does the man jumping on the right wear a hat?",
+  "question": "Does the man catching the frisbee wear a hat?",
   "condition": "disambiguated",
   "disambiguation_type": "relational",
   "source_id": 256,
   "target_candidate": "c2",
   "ambiguous_question": "Does he wear a hat?",
-  "disambiguated_question": "Does the man jumping on the right wear a hat?",
+  "disambiguated_question": "Does the man catching the frisbee wear a hat?",
   "n_candidates": 2
  },
  {
-  "item_id": "A_435",
-  "image": "images/group_a/435.jpg",
-  "question": "What is the role of the player with the bat?",
+  "item_id": "A_164",
+  "image": "images/group_a/164.jpg",
+  "question": "What is the person standing in front of the German flag wearing?",
   "condition": "disambiguated",
   "disambiguation_type": "relational",
-  "source_id": 435,
+  "source_id": 164,
   "target_candidate": "c1",
-  "ambiguous_question": "What is the role of the player?",
-  "disambiguated_question": "What is the role of the player with the bat?",
+  "ambiguous_question": "What is the person wearing?",
+  "disambiguated_question": "What is the person standing in front of the German flag wearing?",
   "n_candidates": 2
  },
  {

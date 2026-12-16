@@ -7,18 +7,31 @@ blurred and a hard-edged circle around the cursor reveals it -> press Enter
 -> type the answer and press Enter. Repeats for every item, then saves data
 via DataPipe to Zenodo.
 
-It currently runs **stimulus group A**: 30 MS-COCO question-image pairs from
-RACQUET-GENERAL, each image shown once:
+There are two **stimulus groups**, and each participant sees one of them.
+Both show the same 30 MS-COCO images from RACQUET-GENERAL, each image once:
 
-- 15 **disambiguated** questions -- 5 spatial, 5 semantic, 5 relational cues
 - 15 **referentially ambiguous** questions, verbatim from `racquet_general.jsonl`
+  -- identical in both groups
+- 15 **disambiguated** questions -- 5 spatial, 5 semantic, 5 relational cues.
+  Group B asks about a *different referent* in the same image than group A
+  (still 5 / 5 / 5 by cue type).
 
-Images are in `images/group_a/`, the item list is `STIMULI` in `js/stimuli.js`,
-and full item metadata (both question versions, target referent, number of
-referents) is in `stimuli/group_a.json`. A group B with the same images and
-the other question version of each item is planned but not built yet. The
-practice trial uses its own image (`images/practice/`), so participants never
-preview a study image.
+Images are in `images/group_a/` (used by both groups), the item lists are
+`STIMULI_A` and `STIMULI_B` in `js/stimuli.js`, and full item metadata is in
+`stimuli/group_a.json` and `stimuli/group_b.json`. The practice trial uses
+its own image (`images/practice/`), so participants never preview a study
+image.
+
+**Group assignment.** DataPipe's condition assignment gives participants
+conditions 0, 1, 0, 1, ... in turn (0 = group A, 1 = group B), so the groups
+fill up in roughly equal numbers. This must be switched on in the DataPipe
+dashboard (experiment page -> condition assignment ON, number of conditions
+2). If DataPipe cannot be reached within 8 s, or condition assignment is off,
+the group is drawn at random instead. Every data row records
+`stimulus_group`, `group_assignment` (`datapipe`, `random_fallback` or
+`url_parameter`) and `datapipe_condition`. To try a specific group, open
+`index.html?group=A` or `index.html?group=B` (this does not use DataPipe's
+counter).
 
 ## Try it locally
 
@@ -35,9 +48,9 @@ study with real participants).
    `js/experiment.js`.
 
 2. **Check the stimuli.**
-   `js/stimuli.js` holds the 30 group A items. Each row's `condition`,
+   `js/stimuli.js` holds the 30 items of each group. Each row's `condition`,
    `disambiguation_type`, `source_id`, `target_candidate` and the question
-   text are saved with every trial, together with `stimulus_group: "A"`.
+   text are saved with every trial, together with `stimulus_group`.
    Keep `item_id` unique -- it ties a participant's question / image-view /
    response trials together in the exported data.
 
@@ -71,7 +84,7 @@ study with real participants).
   rejected.
   Built once as a template (`item_question_trial`, `item_image_trial`,
   `item_response_trial` in `js/experiment.js`) and repeated over your
-  `STIMULI` array via jsPsych's `timeline_variables`.
+  group's item list via jsPsych's `timeline_variables`.
 - **Item order randomization** -- `RANDOMIZE_ITEM_ORDER` (shuffles which
   item comes in which position; the question -> image -> response order
   *within* an item is always fixed). This is a simple shuffle, not full

@@ -1,32 +1,35 @@
 /**
- * Stimuli and participant-facing text for GROUP A.
+ * Stimuli and participant-facing text.
  *
- * 30 items, one image each (no image repeats within a participant):
- *   - 15 disambiguated questions: 5 spatial, 5 semantic, 5 relational cues
- *   - 15 referentially ambiguous questions, taken verbatim from racquet_general.jsonl
- * A planned group B swaps the two halves (same images, other question version).
+ * Two stimulus groups; each participant sees ONE group (assigned in
+ * js/experiment.js). Both groups use the same 30 images (images/group_a/),
+ * one image per item, no image repeats within a participant:
+ *   - 15 referentially ambiguous questions, taken verbatim from
+ *     racquet_general.jsonl -- identical in groups A and B
+ *   - 15 disambiguated questions (5 spatial, 5 semantic, 5 relational cues).
+ *     Group B asks about ANOTHER referent in the same image than group A.
  *
  * Fields per item (all copied into the saved trial data):
- *   item_id              "A_<source_id>", unique per item
+ *   item_id              "<group>_<source_id>", e.g. "A_8", "B_8"
  *   image                path under images/group_a/
  *   question             the question shown to the participant
  *   condition            "ambiguous" | "disambiguated"
  *   disambiguation_type  "spatial" | "semantic" | "relational" -- for ambiguous items, the
- *                        type of the disambiguated version planned for group B
+ *                        cue type planned for a possible disambiguated version
  *   source_id            id of the question-image pair in racquet_general.jsonl
  *   target_candidate     the annotated referent the disambiguated question picks out
- * Full metadata (both question versions, number of referents) is in stimuli/group_a.json.
+ * Full metadata is in stimuli/group_a.json and stimuli/group_b.json.
  */
 
-const STIMULI = [
+const STIMULI_A = [
   {"item_id": "A_8", "image": "images/group_a/8.jpg", "question": "Where is the couch with the gray pillow?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 8, "target_candidate": "c1"},
   {"item_id": "A_207", "image": "images/group_a/207.jpg", "question": "What is the man wearing?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 207, "target_candidate": "c1"},
   {"item_id": "A_416", "image": "images/group_a/416.jpg", "question": "What is the hair color of the boy?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 416, "target_candidate": "c2"},
   {"item_id": "A_490", "image": "images/group_a/490.jpg", "question": "What color is the jacket of the child?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 490, "target_candidate": "c2"},
   {"item_id": "A_461", "image": "images/group_a/461.jpg", "question": "What is the standing player wearing?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 461, "target_candidate": "c1"},
   {"item_id": "A_353", "image": "images/group_a/353.jpg", "question": "What color is the left man in the foreground wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 353, "target_candidate": "c1"},
-  {"item_id": "A_256", "image": "images/group_a/256.jpg", "question": "Does the man jumping on the right wear a hat?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 256, "target_candidate": "c2"},
-  {"item_id": "A_435", "image": "images/group_a/435.jpg", "question": "What is the role of the player with the bat?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 435, "target_candidate": "c1"},
+  {"item_id": "A_256", "image": "images/group_a/256.jpg", "question": "Does the man catching the frisbee wear a hat?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 256, "target_candidate": "c2"},
+  {"item_id": "A_164", "image": "images/group_a/164.jpg", "question": "What is the person standing in front of the German flag wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 164, "target_candidate": "c1"},
   {"item_id": "A_395", "image": "images/group_a/395.jpg", "question": "What is the left boy in the foreground wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 395, "target_candidate": "c1"},
   {"item_id": "A_340", "image": "images/group_a/340.jpg", "question": "What color is the bike that stands between the tent and the other bike?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 340, "target_candidate": "c2"},
   {"item_id": "A_212", "image": "images/group_a/212.jpg", "question": "What is the man on the left wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 212, "target_candidate": "c1"},
@@ -50,6 +53,41 @@ const STIMULI = [
   {"item_id": "A_487", "image": "images/group_a/487.jpg", "question": "What is the child wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 487, "target_candidate": "c1"},
   {"item_id": "A_304", "image": "images/group_a/304.jpg", "question": "What color is his t-shirt?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 304, "target_candidate": "c1"}
 ];
+
+const STIMULI_B = [
+  {"item_id": "B_8", "image": "images/group_a/8.jpg", "question": "Where is the couch with the brown pillow?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 8, "target_candidate": "c2"},
+  {"item_id": "B_207", "image": "images/group_a/207.jpg", "question": "What is the boy wearing?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 207, "target_candidate": "c2"},
+  {"item_id": "B_416", "image": "images/group_a/416.jpg", "question": "What is the hair color of the woman?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 416, "target_candidate": "c1"},
+  {"item_id": "B_490", "image": "images/group_a/490.jpg", "question": "What color is the jacket of the man next to the child?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 490, "target_candidate": "c1"},
+  {"item_id": "B_461", "image": "images/group_a/461.jpg", "question": "What is the player lying on the ground wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 461, "target_candidate": "c2"},
+  {"item_id": "B_353", "image": "images/group_a/353.jpg", "question": "What color is the right man in the foreground wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 353, "target_candidate": "c2"},
+  {"item_id": "B_256", "image": "images/group_a/256.jpg", "question": "Does the running man wear a hat?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 256, "target_candidate": "c1"},
+  {"item_id": "B_164", "image": "images/group_a/164.jpg", "question": "What is the woman wearing?", "condition": "disambiguated", "disambiguation_type": "semantic", "source_id": 164, "target_candidate": "c2"},
+  {"item_id": "B_395", "image": "images/group_a/395.jpg", "question": "What is the boy on the rail wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 395, "target_candidate": "c2"},
+  {"item_id": "B_340", "image": "images/group_a/340.jpg", "question": "What color is the bike to the left of the tent?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 340, "target_candidate": "c1"},
+  {"item_id": "B_212", "image": "images/group_a/212.jpg", "question": "What is the man standing behind the man in the white t-shirt wearing?", "condition": "disambiguated", "disambiguation_type": "relational", "source_id": 212, "target_candidate": "c2"},
+  {"item_id": "B_424", "image": "images/group_a/424.jpg", "question": "What color is the bunch of fruit at the bottom?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 424, "target_candidate": "c2"},
+  {"item_id": "B_227", "image": "images/group_a/227.jpg", "question": "What is the person on the left wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 227, "target_candidate": "c1"},
+  {"item_id": "B_479", "image": "images/group_a/479.jpg", "question": "What is the person on the right wearing?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 479, "target_candidate": "c2"},
+  {"item_id": "B_177", "image": "images/group_a/177.jpg", "question": "What color is the t-shirt on the right?", "condition": "disambiguated", "disambiguation_type": "spatial", "source_id": 177, "target_candidate": "c2"},
+  {"item_id": "B_476", "image": "images/group_a/476.jpg", "question": "What color is the cap?", "condition": "ambiguous", "disambiguation_type": "semantic", "source_id": 476, "target_candidate": "c1"},
+  {"item_id": "B_498", "image": "images/group_a/498.jpg", "question": "What is the person wearing?", "condition": "ambiguous", "disambiguation_type": "semantic", "source_id": 498, "target_candidate": "c1"},
+  {"item_id": "B_465", "image": "images/group_a/465.jpg", "question": "What is she wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 465, "target_candidate": "c3"},
+  {"item_id": "B_289", "image": "images/group_a/289.jpg", "question": "What color is the stuffed toy?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 289, "target_candidate": "c2"},
+  {"item_id": "B_407", "image": "images/group_a/407.jpg", "question": "What color is his t-shirt?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 407, "target_candidate": "c2"},
+  {"item_id": "B_485", "image": "images/group_a/485.jpg", "question": "What color are the shorts?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 485, "target_candidate": "c1"},
+  {"item_id": "B_210", "image": "images/group_a/210.jpg", "question": "What is she wearing?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 210, "target_candidate": "c1"},
+  {"item_id": "B_171", "image": "images/group_a/171.jpg", "question": "What is the child wearing?", "condition": "ambiguous", "disambiguation_type": "relational", "source_id": 171, "target_candidate": "c1"},
+  {"item_id": "B_445", "image": "images/group_a/445.jpg", "question": "What is the person wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 445, "target_candidate": "c2"},
+  {"item_id": "B_146", "image": "images/group_a/146.jpg", "question": "What color is her hair?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 146, "target_candidate": "c2"},
+  {"item_id": "B_411", "image": "images/group_a/411.jpg", "question": "What's on the plate?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 411, "target_candidate": "c2"},
+  {"item_id": "B_314", "image": "images/group_a/314.jpg", "question": "What color are his shoes?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 314, "target_candidate": "c2"},
+  {"item_id": "B_225", "image": "images/group_a/225.jpg", "question": "What is there on the screen?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 225, "target_candidate": "c2"},
+  {"item_id": "B_487", "image": "images/group_a/487.jpg", "question": "What is the child wearing?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 487, "target_candidate": "c1"},
+  {"item_id": "B_304", "image": "images/group_a/304.jpg", "question": "What color is his t-shirt?", "condition": "ambiguous", "disambiguation_type": "spatial", "source_id": 304, "target_candidate": "c1"}
+];
+
+const STIMULUS_GROUPS = { A: STIMULI_A, B: STIMULI_B };
 
 // Practice item: an image that is NOT part of the study, so participants
 // never preview a study image before its real trial.

@@ -106,3 +106,10 @@ body {
 .questionnaire select,
 .questionnaire input[type="text"],
 .questionnaire input[type="number"] { font-size: 16px; padding: 6px 8px; margin-bottom: 6px; }
+
+/* Shown for a moment while the stimulus group is being assigned. */
+.loading {
+  margin-top: 30vh;
+  text-align: center;
+  color: #666;
+}

@@ -13,6 +13,15 @@ const IMAGE_CONTAINER_H = 500;  // keep this constant across trials/participants
                                  // mouse coordinates are comparable across the whole dataset
 const RANDOMIZE_ITEM_ORDER = true;
 
+// Stimulus group assignment. DataPipe hands out condition numbers in turn
+// (0, 1, 0, 1, ...), so groups A and B fill up in (roughly) equal numbers.
+// This needs "condition assignment" switched ON with 2 conditions in the
+// DataPipe dashboard. If DataPipe cannot be reached, the group is drawn at
+// random instead (and the method is saved, so these cases can be found).
+// For testing, a URL parameter forces a group: index.html?group=A or ?group=B
+const GROUP_FOR_CONDITION = ["A", "B"];   // DataPipe condition 0 -> A, 1 -> B
+const CONDITION_TIMEOUT_MS = 8000;       // fall back to random after this long
+
 /* ====================================================================== */
 
 function generateParticipantId(len = 10) {
@@ -22,6 +31,28 @@ function generateParticipantId(len = 10) {
   return out;
 }
 const PARTICIPANT_ID = generateParticipantId();
+
+async function assignStimulusGroup() {
+  const forced = (new URLSearchParams(window.location.search).get("group") || "").toUpperCase();
+  if (STIMULUS_GROUPS[forced]) {
+    return { group: forced, method: "url_parameter", datapipe_condition: null };
+  }
+  try {
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("timed out")), CONDITION_TIMEOUT_MS)
+    );
+    const condition = await Promise.race([
+      jsPsychExtensionPipe.getCondition(DATAPIPE_EXPERIMENT_ID),
+      timeout
+    ]);
+    const group = GROUP_FOR_CONDITION[condition % GROUP_FOR_CONDITION.length];
+    return { group: group, method: "datapipe", datapipe_condition: condition };
+  } catch (error) {
+    console.warn("Group assignment via DataPipe failed, drawing at random:", error);
+    const group = GROUP_FOR_CONDITION[Math.floor(Math.random() * GROUP_FOR_CONDITION.length)];
+    return { group: group, method: "random_fallback", datapipe_condition: null };
+  }
+}
 
 const jsPsych = initJsPsych({
   extensions: [
@@ -55,11 +86,6 @@ const jsPsych = initJsPsych({
 /* ---------------------------------------------------------------------
  * Fixed screens
  * ------------------------------------------------------------------- */
-
-const preload = {
-  type: jsPsychPreload,
-  images: [PRACTICE.image, ...STIMULI.map((s) => s.image)]
-};
 
 const consent = {
   type: jsPsychHtmlButtonResponse,
@@ -196,7 +222,7 @@ const practice_response = {
 
 /* ---------------------------------------------------------------------
  * Main trial loop: one (question -> image view -> response) sequence per
- * item, repeated over STIMULI via timeline_variables. randomize_order
+ * item, repeated over the group's items via timeline_variables. randomize_order
  * shuffles the ITEM order; the order within an item stays fixed.
  *
  * Every trial carries `extensions: [{ type: jsPsychExtensionPipe }]` so its
@@ -210,8 +236,7 @@ const itemData = (phase) => ({
   disambiguation_type: jsPsych.timelineVariable("disambiguation_type"),
   source_id: jsPsych.timelineVariable("source_id"),
   target_candidate: jsPsych.timelineVariable("target_candidate"),
-  question_text: jsPsych.timelineVariable("question"),
-  stimulus_group: "A"
+  question_text: jsPsych.timelineVariable("question")
 });
 
 const item_question_trial = {
@@ -247,26 +272,51 @@ const item_response_trial = {
   extensions: [{ type: jsPsychExtensionPipe }]
 };
 
-const main_timeline = {
-  timeline: [item_question_trial, item_image_trial, item_response_trial],
-  timeline_variables: STIMULI,
-  randomize_order: RANDOMIZE_ITEM_ORDER
-};
-
 /* ---------------------------------------------------------------------
- * Run it
+ * Run it: assign the stimulus group first, then build and start the
+ * timeline with that group's items. The group and how it was assigned are
+ * saved on every data row (stimulus_group, group_assignment,
+ * datapipe_condition).
  * ------------------------------------------------------------------- */
 
-const timeline = [
-  preload,
-  consent,
-  questionnaire,
-  instructions,
-  practice_question,
-  practice_image,
-  practice_response,
-  main_timeline,
-  debrief
-];
+async function start() {
+  const loading = document.createElement("p");
+  loading.className = "loading";
+  loading.textContent = "Loading the study\u2026";
+  document.body.appendChild(loading);
+  const assignment = await assignStimulusGroup();
+  loading.remove();
+  const stimuli = STIMULUS_GROUPS[assignment.group];
 
-jsPsych.run(timeline);
+  jsPsych.data.addProperties({
+    participant_id: PARTICIPANT_ID,
+    stimulus_group: assignment.group,
+    group_assignment: assignment.method,
+    datapipe_condition: assignment.datapipe_condition
+  });
+
+  const preload = {
+    type: jsPsychPreload,
+    images: [PRACTICE.image, ...stimuli.map((s) => s.image)]
+  };
+
+  const main_timeline = {
+    timeline: [item_question_trial, item_image_trial, item_response_trial],
+    timeline_variables: stimuli,
+    randomize_order: RANDOMIZE_ITEM_ORDER
+  };
+
+  jsPsych.run([
+    preload,
+    consent,
+    questionnaire,
+    instructions,
+    practice_question,
+    practice_image,
+    practice_response,
+    main_timeline,
+    debrief
+  ]);
+}
+
+start();
