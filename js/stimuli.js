@@ -131,16 +131,9 @@ const CONSENT_HTML = `
     The anonymous data will be published in an open research data repository called Zenodo,
     where other researchers can access and reuse them.</p>
 
-    <p><strong>Is participation voluntary?</strong><br>
-    Yes. You can stop at any time by closing the browser window, without giving a
-    reason and without any disadvantage.</p>
-
     <p><strong>Questions?</strong><br>
     If you have questions, contact me at Lau.Niemann@campus.lmu.de.</p>
 
-    <p>By clicking the button below, you confirm that you are at least 18 years old,
-    that you have read this information, and that you agree to take part and to the
-    anonymous publication of your data.</p>
   </div>
 `;
 
@@ -234,6 +227,6 @@ const INSTRUCTIONS_HTML = `
 const DEBRIEF_HTML = `
   <div class="debrief-text">
     <h2>Thank you!</h2>
-    <p>We are very grateful for your contribution to our research. As a backup in case data collection doesn't work, your mouse-tracking data will automatically be downloaded now. You can send it to us at Lau.Niemann@campus.lmu.de</p>
+    <p>We are very grateful for your contribution to our research. If you have any questions, email me at Lau.Niemann@campus.lmu.de!</p>
   </div>
 `;
