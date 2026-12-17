@@ -124,8 +124,7 @@ const CONSENT_HTML = `
     you use, and your vision), the position of your
     mouse cursor while you look at each image, how long each step takes, and the
     answers you type. We do not ask for your name or other identifying
-    information; your data is stored under a random code. At the end, your browser
-    will also save a copy of your data file to your computer as a backup.</p>
+    information; your data is stored under a random code.</p>
 
     <p><strong>What happens to my data?</strong><br>
     The anonymous data will be published in an open research data repository called Zenodo,

@@ -107,9 +107,10 @@ study with real participants).
   DataPipe (and on to Zenodo) as soon as that trial finishes, not only at
   the very end of the session -- so a participant closing the tab partway
   through doesn't lose everything.
-- **Local backup download**: `on_finish` in `initJsPsych(...)` also
-  triggers a local JSON download in the participant's own browser, as a
-  safety net in case the network save failed partway through.
+- **Local backup download (off)**: setting `LOCAL_BACKUP_DOWNLOAD = true`
+  in `js/experiment.js` makes the browser download a JSON copy of the
+  participant's data at the end, as a safety net in case the network save
+  failed. It is switched off, so data go to DataPipe only.
 - **Data format is JSON, not CSV** (`format: "json"` in the extension
   config) because the mouse path is a nested array per trial, which
   doesn't flatten cleanly into CSV rows.

@@ -13,6 +13,10 @@ const IMAGE_CONTAINER_H = 500;  // keep this constant across trials/participants
                                  // mouse coordinates are comparable across the whole dataset
 const RANDOMIZE_ITEM_ORDER = true;
 
+// Download a copy of the data file to the participant's computer at the end
+// (backup in case the DataPipe upload failed). Off: data go to DataPipe only.
+const LOCAL_BACKUP_DOWNLOAD = false;
+
 // Stimulus group assignment. DataPipe hands out condition numbers in turn
 // (0, 1, 0, 1, ...), so groups A and B fill up in (roughly) equal numbers.
 // This needs "condition assignment" switched ON with 2 conditions in the
@@ -70,11 +74,13 @@ const jsPsych = initJsPsych({
     }
   ],
   on_finish: () => {
-    // Local backup download in the participant's own browser, in case the
-    // network save to DataPipe failed partway through a session. Safe to
-    // leave in for a live study -- it just adds one extra file download
-    // alongside the DataPipe upload, as a safety net against lost data.
-    jsPsych.data.get().localSave("json", `${PARTICIPANT_ID}_backup.json`);
+    // Optional local backup download in the participant's own browser, in
+    // case the network save to DataPipe failed. Switched off: set
+    // LOCAL_BACKUP_DOWNLOAD = true (top of this file) to turn it back on,
+    // and mention it in the consent text if you do.
+    if (LOCAL_BACKUP_DOWNLOAD) {
+      jsPsych.data.get().localSave("json", `${PARTICIPANT_ID}_backup.json`);
+    }
     document.body.innerHTML = `
       <div class="debrief-text">
         <h2>Session complete</h2>
